@@ -43,6 +43,19 @@ scripts/check.sh
 
 This is the command CI runs: all Node tests (claims, corner radius, llms sync, docs Ask AI search), the Ruby tests, the Jekyll build and the built-page checks. Set `SKIP_SYNC_CHECK=1` when you are offline.
 
+### Numeric claims and copy checks
+
+The source checker performs targeted copy checks in `index.html`, `compare/index.html`, and `docs/quickstart/index.html`. It requires claims-registry links for qualifying numeric claims in the homepage hero and comparison copy and in the homepage benchmark panel. Separate literal checks require selected sentences in `docs/claims/index.md` to match exactly. The checker also scans source pages for forbidden wording, and CI scans built pages after Jekyll.
+
+For an intentional edit, verify the underlying source and its caveats, update every affected copy location, update the claims registry, and synchronize any exact literal enforced for that same claim. Preserve policy and forbidden-content rules.
+
+```sh
+node scripts/check-claims.mjs
+node --test scripts/check-claims.test.mjs
+```
+
+After a Jekyll build, run `node scripts/check-claims.mjs --built` to check the same built-page scope locally. See [CONTRIBUTING.md](CONTRIBUTING.md) for workflow.
+
 No Ruby on your machine? Build or serve the site in a `ruby:3.3` container:
 
 ```bash
